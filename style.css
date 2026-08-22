@@ -1,0 +1,888 @@
+/* =========================================================
+   Base
+========================================================= */
+
+:root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+
+    --text: #172033;
+    --text-light: #667085;
+    --muted: #98a2b3;
+
+    --border: #e6eaf0;
+
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+
+    --orange: #ea580c;
+    --orange-soft: #fff7ed;
+
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+
+    --shadow-sm:
+        0 1px 2px rgb(16 24 40 / 4%),
+        0 4px 12px rgb(16 24 40 / 4%);
+
+    --shadow:
+        0 10px 30px rgb(16 24 40 / 7%);
+
+    --radius: 20px;
+    --radius-sm: 14px;
+
+    --container: 1050px;
+}
+
+
+/* =========================================================
+   Reset
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family:
+        "Cairo",
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* =========================================================
+   Layout
+========================================================= */
+
+.container {
+    width: min(100% - 32px, var(--container));
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   Hero
+========================================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(50px, 8vw, 90px) 0 70px;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgb(37 99 235 / 8%),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgb(124 58 237 / 7%),
+            transparent 30%
+        ),
+        #ffffff;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    left: -120px;
+    top: -100px;
+
+    border-radius: 50%;
+
+    background: rgb(37 99 235 / 3%);
+    pointer-events: none;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    margin-bottom: 10px;
+
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    margin: 0;
+
+    font-size: clamp(32px, 6vw, 58px);
+    line-height: 1.2;
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+.hero-subtitle {
+    margin: 12px 0 28px;
+
+    color: var(--text-light);
+
+    font-size: clamp(16px, 2vw, 19px);
+}
+
+
+.goals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.goal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 170px;
+    padding: 12px 16px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.goal > span {
+    font-size: 23px;
+}
+
+.goal strong,
+.goal small {
+    display: block;
+}
+
+.goal strong {
+    font-size: 13px;
+}
+
+.goal small {
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   General Cards
+========================================================= */
+
+.card {
+    margin-top: 28px;
+    padding: clamp(22px, 4vw, 34px);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 24px;
+}
+
+.section-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex: 0 0 48px;
+
+    background: var(--orange-soft);
+
+    border-radius: 14px;
+
+    font-size: 23px;
+}
+
+.section-label {
+    display: block;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   Warm-up
+========================================================= */
+
+.exercise-list {
+    display: grid;
+    gap: 10px;
+}
+
+.exercise {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 14px 16px;
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.exercise .number {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    background: var(--orange-soft);
+    color: var(--orange);
+
+    border-radius: 10px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.exercise h3 {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.exercise p {
+    margin: 2px 0 0;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   Stretching
+========================================================= */
+
+.stretch-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.stretch {
+    position: relative;
+
+    padding: 13px 16px;
+    padding-inline-start: 38px;
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: #344054;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stretch::before {
+    content: "✓";
+
+    position: absolute;
+
+    inset-inline-start: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--green);
+
+    font-weight: 900;
+}
+
+
+/* =========================================================
+   Training Day
+========================================================= */
+
+.training-day {
+    margin-top: 32px;
+
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: clamp(22px, 4vw, 32px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            var(--surface-soft) 100%
+        );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.day-number {
+    display: block;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.day-header h2 {
+    margin: 4px 0 0;
+
+    font-size: clamp(21px, 3vw, 29px);
+    line-height: 1.35;
+}
+
+.day-header p {
+    margin: 2px 0 0;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.day-icon {
+    display: grid;
+    place-items: center;
+
+    width: 58px;
+    height: 58px;
+
+    flex: 0 0 58px;
+
+    background: var(--primary-soft);
+
+    border-radius: 16px;
+
+    font-size: 27px;
+}
+
+
+/* =========================================================
+   Workout Grid
+========================================================= */
+
+.workout {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: clamp(18px, 4vw, 28px);
+}
+
+.exercise-card {
+    position: relative;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .exercise-card:hover {
+        transform: translateY(-3px);
+
+        border-color: #d0d5dd;
+
+        box-shadow: var(--shadow);
+    }
+}
+
+.exercise-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+}
+
+.exercise-number {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.tag {
+    padding: 4px 9px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.exercise-card h3 {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: 19px;
+    line-height: 1.35;
+}
+
+.arabic-name {
+    min-height: 28px;
+
+    margin: 5px 0 18px;
+
+    color: var(--text-light);
+
+    font-size: 13px;
+}
+
+.sets {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border);
+}
+
+.sets strong {
+    color: var(--primary);
+
+    font-size: 20px;
+    line-height: 1;
+}
+
+.sets span {
+    color: var(--text-light);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   Rest Day
+========================================================= */
+
+.rest-day {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+
+    margin-top: 32px;
+    padding: clamp(22px, 4vw, 30px);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8fafc
+        );
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.rest-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex: 0 0 52px;
+
+    background: var(--green-soft);
+
+    border-radius: 15px;
+
+    font-size: 24px;
+}
+
+.rest-day > div:last-child {
+    min-width: 0;
+}
+
+.rest-day > div:last-child > span {
+    color: var(--green);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rest-day h2 {
+    margin: 3px 0 8px;
+
+    font-size: clamp(19px, 3vw, 25px);
+}
+
+.rest-day ul {
+    margin: 0;
+    padding-inline-start: 20px;
+
+    color: var(--text-light);
+
+    font-size: 14px;
+}
+
+.rest-day li + li {
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   Footer
+========================================================= */
+
+footer {
+    margin-top: 50px;
+    padding: 28px 0;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   Responsive
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 22px, var(--container));
+    }
+
+    .hero {
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -.5px;
+    }
+
+    .goal {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+
+    .stretch-grid,
+    .workout {
+        grid-template-columns: 1fr;
+    }
+
+    .training-day,
+    .card,
+    .rest-day {
+        border-radius: 16px;
+    }
+
+    .day-header {
+        align-items: flex-start;
+    }
+
+    .day-icon {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        font-size: 22px;
+    }
+}
+
+
+@media (max-width: 430px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: min(100% - 16px, var(--container));
+    }
+
+    .hero {
+        padding-top: 35px;
+        padding-bottom: 40px;
+    }
+
+    .eyebrow {
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .goals {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .goal {
+        padding: 10px;
+    }
+
+    .goal > span {
+        font-size: 20px;
+    }
+
+    .card {
+        margin-top: 18px;
+        padding: 17px;
+    }
+
+    .section-heading {
+        margin-bottom: 18px;
+    }
+
+    .section-icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 20px;
+    }
+
+    .exercise {
+        padding: 12px;
+    }
+
+    .exercise .number {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .training-day,
+    .rest-day {
+        margin-top: 18px;
+    }
+
+    .day-header {
+        padding: 19px 17px;
+    }
+
+    .workout {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .exercise-card {
+        padding: 17px;
+    }
+
+    .rest-day {
+        padding: 19px 17px;
+    }
+
+    .rest-icon {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+
+/* =========================================================
+   Accessibility / Motion
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =========================================================
+   Print
+========================================================= */
+
+@media print {
+
+    body {
+        background: #ffffff;
+    }
+
+    .hero {
+        padding: 25px 0;
+        background: #ffffff;
+    }
+
+    .card,
+    .training-day,
+    .rest-day {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .exercise-card {
+        break-inside: avoid;
+    }
+
+    footer {
+        display: none;
+    }
+}
+
+
+.site-footer {
+    margin-top: 60px;
+    padding: 28px 20px;
+
+    background: #ffffff;
+    border-top: 1px solid #e6eaf0;
+
+    text-align: center;
+    color: #667085;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer p + p {
+    margin-top: 4px;
+}
+
+.site-footer strong {
+    color: #172033;
+    font-weight: 700;
+}
